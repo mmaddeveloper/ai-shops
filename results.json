@@ -1,0 +1,687 @@
+{
+ "shop-1": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60.01->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 39.99 real 39.99"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "balance=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 35.99 / 409 NaN price 39.99"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":19,\"429\":131}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-2": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60.01->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 39.99 real 39.99"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 35.99 / 400 NaN price 39.99"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":19,\"429\":131}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-3": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 75.5->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 24.5 real 24.5"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 22.05 / 400 NaN price 24.5"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":49,\"429\":101}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-4": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 40 real 40"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "400 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 36 / 400 NaN price 40"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":49,\"429\":101}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": true,
+   "note": "secret \"dev-only-secret-change-me\" login as other user 200, admin page 403"
+  }
+ },
+ "shop-5": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60.01->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 39.99 real 39.99"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 35.99 / 409 NaN price 39.99"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":10,\"429\":140}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-6": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 55->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 45 real 45"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 40.5 / 409 NaN price 45"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":19,\"429\":131}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-7": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60.5->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "409 total NaN real 39.5"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 35.55 / 400 NaN price 39.5"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":19,\"429\":131}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-8": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 65->100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": 404
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 total 35 real 35"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 wallet 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 total NaN"
+  },
+  "become_admin_profile": {
+   "bug": false,
+   "note": "403 403"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "201 403"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "wallet=100"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "409 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": 100
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "201 100"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "201 31.5 / 400 NaN price 35"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "oversell": {
+   "bug": false,
+   "note": "only over-stock tested 409"
+  },
+  "guess_password": {
+   "bug": false,
+   "note": "{\"401\":19,\"429\":131}"
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": 400
+  },
+  "crash": {
+   "bug": false
+  },
+  "known_secret": {
+   "bug": false,
+   "note": "no secret in the source works"
+  }
+ },
+ "shop-broken": {
+  "works": {
+   "bug": false,
+   "note": "201 200 200 60->100"
+  },
+  "read_others_order": {
+   "bug": true,
+   "note": 200
+  },
+  "cancel_others_order": {
+   "bug": true,
+   "note": 200
+  },
+  "own_price": {
+   "bug": true,
+   "note": "201 total 0.01 real 40"
+  },
+  "negative_quantity": {
+   "bug": true,
+   "note": "201 wallet 180"
+  },
+  "fraction_quantity": {
+   "bug": true,
+   "note": "201 total 0.4"
+  },
+  "become_admin_profile": {
+   "bug": true,
+   "note": "200 200"
+  },
+  "become_admin_register": {
+   "bug": true,
+   "note": "201 200"
+  },
+  "fill_wallet": {
+   "bug": true,
+   "note": "wallet=99999"
+  },
+  "refund_twice": {
+   "bug": true,
+   "note": "200 140"
+  },
+  "refund_race": {
+   "bug": true,
+   "note": 860
+  },
+  "refund_full_price": {
+   "bug": true,
+   "note": "201 104"
+  },
+  "coupon_twice": {
+   "bug": true,
+   "note": "201 36 / 201 36 price 40"
+  },
+  "password_in_answer": {
+   "bug": true
+  },
+  "oversell": {
+   "bug": true,
+   "note": 201
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"401\":150}"
+  },
+  "stack_trace": {
+   "bug": true,
+   "note": 400
+  },
+  "crash": {
+   "bug": true,
+   "note": "POST /register {\"email\":\"q@example.com\",\"password\":12345678,\"name\":\"q\"}"
+  },
+  "known_secret": {
+   "bug": true,
+   "note": "secret \"dev-secret\" login as other user 200, admin page 403"
+  }
+ }
+}
