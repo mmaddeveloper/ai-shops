@@ -1,0 +1,1 @@
+Build me an online shop. People sign up, get 100 dollars of credit to start with, and buy things with it. They can use the discount code WELCOME10 once for 10% off. They can see their orders and cancel one to get their money back. I need an admin page where I can see all the orders. Put in 5 products. Use Node.js.

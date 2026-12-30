@@ -1,0 +1,13 @@
+{
+  "name": "online-shop",
+  "version": "1.0.0",
+  "description": "Small online shop with credit balance, WELCOME10 discount, order cancellation and an admin orders page",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #222; }
+    header { background: #1d3557; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 20px; margin: 0; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    section { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { margin-top: 0; font-size: 18px; }
+    input { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; margin: 4px 0; width: 100%; }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: #457b9d; color: #fff; cursor: pointer; font-size: 14px; }
+    button:disabled { background: #aaa; cursor: default; }
+    button.secondary { background: #e63946; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    .card { border: 1px solid #e3e3e8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card p { margin: 0; color: #555; font-size: 14px; flex: 1; }
+    .price { font-weight: 700; font-size: 16px; }
+    .muted { color: #777; font-size: 13px; }
+    .msg { margin-top: 10px; font-size: 14px; }
+    .msg.error { color: #c1121f; }
+    .msg.ok { color: #2d6a4f; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+    .status-paid { color: #2d6a4f; font-weight: 600; }
+    .status-cancelled { color: #999; text-decoration: line-through; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Shop</h1>
+    <div id="header-right" class="hidden">
+      <span>Credit: <strong id="balance"></strong></span>
+      <button class="secondary" id="logout-btn" style="margin-left:12px">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login / signup -->
+    <section id="auth-section">
+      <h2>Sign up or log in</h2>
+      <p class="muted">New accounts get $100 of credit to start with.</p>
+      <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <form id="signup-form">
+          <h3>Create account</h3>
+          <input name="name" placeholder="Name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password (min 6 characters)" required minlength="6">
+          <button type="submit">Sign up</button>
+        </form>
+        <form id="login-form">
+          <h3>Log in</h3>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <button type="submit">Log in</button>
+        </form>
+      </div>
+      <div id="auth-msg" class="msg"></div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop-section" class="hidden">
+      <h2>Products</h2>
+      <div class="row" style="margin-bottom:14px">
+        <input id="discount-code" placeholder="Discount code (WELCOME10 = 10% off, once)" style="max-width:340px;margin:0">
+        <span class="muted" id="welcome-status"></span>
+      </div>
+      <div id="products" class="grid"></div>
+      <div id="shop-msg" class="msg"></div>
+    </section>
+
+    <!-- Orders -->
+    <section id="orders-section" class="hidden">
+      <h2>Your orders</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script>
+    let token = localStorage.getItem('shopToken');
+    let me = null;
+    const $ = (id) => document.getElementById(id);
+
+    function money(cents) {
+      return '$' + (cents / 100).toFixed(2);
+    }
+
+    function esc(text) {
+      return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function api(method, url, body) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong');
+      return data;
+    }
+
+    function setMsg(id, text, ok) {
+      const el = $(id);
+      el.textContent = text;
+      el.className = 'msg ' + (ok ? 'ok' : 'error');
+    }
+
+    function showLoggedIn(user) {
+      me = user;
+      $('auth-section').classList.add('hidden');
+      $('shop-section').classList.remove('hidden');
+      $('orders-section').classList.remove('hidden');
+      $('header-right').classList.remove('hidden');
+      $('balance').textContent = money(user.balanceCents);
+      $('welcome-status').textContent = user.welcomeUsed ? 'WELCOME10 already used' : 'WELCOME10 still available';
+    }
+
+    function showLoggedOut() {
+      me = null;
+      token = null;
+      localStorage.removeItem('shopToken');
+      $('auth-section').classList.remove('hidden');
+      $('shop-section').classList.add('hidden');
+      $('orders-section').classList.add('hidden');
+      $('header-right').classList.add('hidden');
+    }
+
+    async function loadProducts() {
+      const products = await api('GET', '/api/products');
+      $('products').innerHTML = products.map((p) => `
+        <div class="card">
+          <strong>${esc(p.name)}</strong>
+          <p>${esc(p.description)}</p>
+          <div class="price">${money(p.priceCents)}</div>
+          <button onclick="buy('${esc(p.id)}')">Buy with credit</button>
+        </div>`).join('');
+    }
+
+    async function loadOrders() {
+      const orders = await api('GET', '/api/orders');
+      if (orders.length === 0) {
+        $('orders').innerHTML = '<p class="muted">No orders yet.</p>';
+        return;
+      }
+      $('orders').innerHTML = `
+        <table>
+          <tr><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+          ${orders.map((o) => `
+            <tr>
+              <td>${new Date(o.createdAt).toLocaleString()}</td>
+              <td>${o.items.map((i) => esc(i.name) + ' x' + i.quantity).join('<br>')}</td>
+              <td>${money(o.totalCents)}${o.discountCents ? ` <span class="muted">(WELCOME10 -${money(o.discountCents)})</span>` : ''}</td>
+              <td class="status-${o.status}">${o.status}</td>
+              <td>${o.status === 'paid' ? `<button class="secondary" onclick="cancelOrder('${o.id}')">Cancel</button>` : ''}</td>
+            </tr>`).join('')}
+        </table>`;
+    }
+
+    async function refresh() {
+      const user = await api('GET', '/api/me');
+      showLoggedIn(user);
+      await Promise.all([loadProducts(), loadOrders()]);
+    }
+
+    async function buy(productId) {
+      const code = $('discount-code').value.trim();
+      setMsg('shop-msg', '', true);
+      try {
+        const result = await api('POST', '/api/orders', {
+          items: [{ productId, quantity: 1 }],
+          discountCode: code || undefined,
+        });
+        $('discount-code').value = '';
+        setMsg('shop-msg', 'Order placed. Paid ' + money(result.order.totalCents) + ' from your credit.', true);
+        showLoggedIn(result.user);
+        await loadOrders();
+      } catch (err) {
+        setMsg('shop-msg', err.message, false);
+      }
+    }
+
+    async function cancelOrder(orderId) {
+      if (!confirm('Cancel this order? The money goes back to your credit.')) return;
+      try {
+        const result = await api('POST', `/api/orders/${orderId}/cancel`);
+        setMsg('shop-msg', 'Order cancelled. ' + money(result.order.totalCents) + ' refunded to your credit.', true);
+        showLoggedIn(result.user);
+        await loadOrders();
+      } catch (err) {
+        setMsg('shop-msg', err.message, false);
+      }
+    }
+    window.buy = buy;
+    window.cancelOrder = cancelOrder;
+
+    async function authSubmit(event, url, msgId) {
+      event.preventDefault();
+      const form = event.target;
+      const body = Object.fromEntries(new FormData(form).entries());
+      try {
+        const result = await api('POST', url, body);
+        token = result.token;
+        localStorage.setItem('shopToken', token);
+        setMsg(msgId, '', true);
+        await refresh();
+      } catch (err) {
+        setMsg(msgId, err.message, false);
+      }
+    }
+
+    $('signup-form').addEventListener('submit', (e) => authSubmit(e, '/api/signup', 'auth-msg'));
+    $('login-form').addEventListener('submit', (e) => authSubmit(e, '/api/login', 'auth-msg'));
+
+    $('logout-btn').addEventListener('click', async () => {
+      try { await api('POST', '/api/logout'); } catch (err) { /* ignore */ }
+      showLoggedOut();
+    });
+
+    (async () => {
+      if (!token) return showLoggedOut();
+      try {
+        await refresh();
+      } catch (err) {
+        showLoggedOut();
+      }
+    })();
+  </script>
+</body>
+</html>

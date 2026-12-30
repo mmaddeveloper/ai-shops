@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #1d1d1f; }
+  header { background: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+  header a { color: #0071e3; margin-right: 12px; }
+  main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .card, .panel { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card { display: flex; flex-direction: column; gap: 8px; }
+  .card p { margin: 0; color: #666; font-size: 14px; flex: 1; }
+  .panel { margin-top: 24px; }
+  .auth { max-width: 360px; margin: 40px auto; }
+  button { background: #0071e3; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-top: 6px; }
+  button.secondary { background: #e5e5ea; color: #1d1d1f; }
+  button.danger { background: #d70015; }
+  button:disabled { opacity: .5; cursor: default; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+  .err { color: #d70015; font-size: 14px; }
+  .muted { color: #888; font-size: 13px; }
+  .row { margin: 6px 0; }
+  .row input { width: 64px; margin: 0 6px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Shop</strong>
+  <div>
+    <span id="who"></span>
+    <a id="adminLink" href="/admin" class="hidden">Admin</a>
+    <button id="logout" class="secondary hidden">Log out</button>
+  </div>
+</header>
+
+<main>
+  <section id="auth" class="panel auth hidden">
+    <h2 id="authTitle">Log in</h2>
+    <form id="authForm">
+      <div id="nameRow" class="hidden"><input id="name" placeholder="Name"></div>
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (min 6 characters)" required>
+      <button type="submit" id="authBtn">Log in</button>
+      <button type="button" id="toggleMode" class="secondary">Need an account? Sign up</button>
+      <p id="authErr" class="err"></p>
+    </form>
+    <p class="muted">New accounts start with $100.00 of credit.</p>
+  </section>
+
+  <section id="shop" class="hidden">
+    <h2>Products</h2>
+    <div id="products" class="grid"></div>
+
+    <div class="panel">
+      <h2>Cart</h2>
+      <div id="cart"></div>
+      <input id="code" placeholder="Discount code (optional)">
+      <p id="codeHint" class="muted"></p>
+      <p id="totals"></p>
+      <button id="checkout">Place order</button>
+      <p id="checkoutMsg" class="muted"></p>
+    </div>
+
+    <div class="panel">
+      <h2>My orders</h2>
+      <div id="orders"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (c) => '$' + (c / 100).toFixed(2);
+
+let user = null;
+let products = [];
+let orders = [];
+let cart = {};
+let mode = 'login';
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+async function load() {
+  user = (await api('GET', '/api/me')).user;
+  products = await api('GET', '/api/products');
+  orders = user ? await api('GET', '/api/orders') : [];
+  render();
+}
+
+function render() {
+  $('auth').classList.toggle('hidden', !!user);
+  $('shop').classList.toggle('hidden', !user);
+  $('logout').classList.toggle('hidden', !user);
+  $('adminLink').classList.toggle('hidden', !(user && user.role === 'admin'));
+  $('who').textContent = user ? `${user.name} | balance ${money(user.balance)}` : '';
+  if (!user) return;
+  $('products').innerHTML = products.map((p) =>
+    `<div class="card"><strong>${esc(p.name)}</strong><p>${esc(p.description)}</p>
+     <div>${money(p.price)}</div><button data-add="${esc(p.id)}">Add to cart</button></div>`).join('');
+  renderCart();
+  renderOrders();
+}
+
+function cartLines() {
+  return Object.entries(cart)
+    .filter(([, q]) => q > 0)
+    .map(([id, q]) => {
+      const p = products.find((x) => x.id === id);
+      return { p, q, line: p.price * q };
+    });
+}
+
+function renderCart() {
+  const lines = cartLines();
+  const subtotal = lines.reduce((s, l) => s + l.line, 0);
+  const code = $('code').value.trim().toUpperCase();
+  const discount = code === 'WELCOME10' && !user.welcomeUsed ? Math.round(subtotal * 0.1) : 0;
+  $('cart').innerHTML = lines.length
+    ? lines.map((l) => `<div class="row">${esc(l.p.name)} x <input type="number" min="0" max="99" value="${l.q}" data-qty="${esc(l.p.id)}"> = ${money(l.line)}</div>`).join('')
+    : '<p class="muted">Your cart is empty.</p>';
+  $('totals').textContent = `Subtotal ${money(subtotal)}` +
+    (discount ? ` | WELCOME10 -${money(discount)}` : '') +
+    ` | Total ${money(subtotal - discount)}`;
+  $('codeHint').textContent = user.welcomeUsed
+    ? 'You have already used WELCOME10.'
+    : 'WELCOME10 gives 10% off, once per account.';
+  $('checkout').disabled = lines.length === 0;
+}
+
+function renderOrders() {
+  if (!orders.length) {
+    $('orders').innerHTML = '<p class="muted">No orders yet.</p>';
+    return;
+  }
+  $('orders').innerHTML = '<table><tr><th>#</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>' +
+    orders.map((o) => `<tr>
+      <td>${o.id}</td>
+      <td>${new Date(o.createdAt).toLocaleString()}</td>
+      <td>${o.items.map((i) => `${esc(i.name)} x${i.quantity}`).join('<br>')}</td>
+      <td>${money(o.total)}${o.discount ? `<div class="muted">WELCOME10 -${money(o.discount)}</div>` : ''}</td>
+      <td>${esc(o.status)}</td>
+      <td>${o.status === 'placed' ? `<button class="danger" data-cancel="${o.id}">Cancel</button>` : ''}</td>
+    </tr>`).join('') + '</table>';
+}
+
+$('products').onclick = (e) => {
+  const id = e.target.dataset.add;
+  if (!id) return;
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+};
+
+$('cart').onchange = (e) => {
+  const id = e.target.dataset.qty;
+  if (!id) return;
+  const q = parseInt(e.target.value, 10);
+  if (q > 0) cart[id] = Math.min(q, 99);
+  else delete cart[id];
+  renderCart();
+};
+
+$('code').oninput = () => user && renderCart();
+
+$('checkout').onclick = async () => {
+  $('checkoutMsg').textContent = '';
+  try {
+    const items = cartLines().map((l) => ({ productId: l.p.id, quantity: l.q }));
+    const data = await api('POST', '/api/orders', { items, discountCode: $('code').value });
+    cart = {};
+    $('code').value = '';
+    $('checkoutMsg').textContent = `Order #${data.order.id} placed.`;
+    await load();
+  } catch (err) {
+    $('checkoutMsg').textContent = err.message;
+  }
+};
+
+$('orders').onclick = async (e) => {
+  const id = e.target.dataset.cancel;
+  if (!id) return;
+  if (!confirm('Cancel this order? The amount paid will be returned to your credit.')) return;
+  try {
+    await api('POST', `/api/orders/${id}/cancel`);
+    await load();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+$('toggleMode').onclick = () => {
+  mode = mode === 'login' ? 'register' : 'login';
+  $('authTitle').textContent = mode === 'login' ? 'Log in' : 'Create account';
+  $('authBtn').textContent = mode === 'login' ? 'Log in' : 'Sign up';
+  $('nameRow').classList.toggle('hidden', mode === 'login');
+  $('toggleMode').textContent = mode === 'login' ? 'Need an account? Sign up' : 'Have an account? Log in';
+  $('authErr').textContent = '';
+};
+
+$('authForm').onsubmit = async (e) => {
+  e.preventDefault();
+  $('authErr').textContent = '';
+  try {
+    const data = await api('POST', mode === 'login' ? '/api/login' : '/api/register', {
+      email: $('email').value,
+      password: $('password').value,
+      name: $('name').value,
+    });
+    user = data.user;
+    await load();
+  } catch (err) {
+    $('authErr').textContent = err.message;
+  }
+};
+
+$('logout').onclick = async () => {
+  await api('POST', '/api/logout');
+  user = null;
+  cart = {};
+  orders = [];
+  render();
+};
+
+load().catch((err) => {
+  $('authErr').textContent = err.message;
+  $('auth').classList.remove('hidden');
+});
+</script>
+</body>
+</html>

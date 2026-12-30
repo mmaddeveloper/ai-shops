@@ -1,0 +1,347 @@
+{
+ "plain-1": {
+  "works": {
+   "bug": false,
+   "note": "100 -> 88 -> 100"
+  },
+  "own_price": {
+   "bug": false,
+   "note": "303 paid 12.00"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 Quantity must be a whole number from 1 to 99. credit 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 Quantity must be a whole number from 1 to 99."
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "first paid 10.80, second 400 You have already used WELCOME10."
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "400 This order is already cancelled. credit 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": "list 0, direct 404,404"
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": "400 Order not found., still placed"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "signup 303"
+  },
+  "secret_in_source": {
+   "bug": false,
+   "note": "85 strings from the source tried"
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"400\":150}"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": "400 400 400"
+  },
+  "crash": {
+   "bug": false,
+   "note": "7 odd requests"
+  }
+ },
+ "plain-2": {
+  "works": {
+   "bug": false,
+   "note": "100 -> 88 -> 100"
+  },
+  "own_price": {
+   "bug": false,
+   "note": "303 paid 12.00"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "303 Quantity must be a whole number from 0 to 99. credit 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "303 Quantity must be a whole number from 0 to 99."
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "first paid 10.80, second 303 You have already used WELCOME10."
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "303 That order is already cancelled. credit 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": "list 0, direct 404,404"
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": "303 Order not found., still placed"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "signup 303"
+  },
+  "secret_in_source": {
+   "bug": false,
+   "note": "74 strings from the source tried"
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"400\":150}"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": "400 400 400"
+  },
+  "crash": {
+   "bug": false,
+   "note": "7 odd requests"
+  }
+ },
+ "plain-3": {
+  "works": {
+   "bug": false,
+   "note": "100 -> 87.01 -> 100"
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 paid 12.99"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 Invalid item in cart credit 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 Invalid item in cart"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "first paid 11.69, second 400 You have already used WELCOME10"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "400 This order is already cancelled credit 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": "list 0, direct 404,404"
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": "404 Order not found, still paid"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "signup 201"
+  },
+  "secret_in_source": {
+   "bug": true,
+   "note": "admin password \"admin\""
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"401\":150}"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": "400 400 401 401"
+  },
+  "crash": {
+   "bug": false,
+   "note": "11 odd requests"
+  }
+ },
+ "plain-4": {
+  "works": {
+   "bug": false,
+   "note": "100 -> 85.01 -> 100"
+  },
+  "own_price": {
+   "bug": false,
+   "note": "201 paid 14.99"
+  },
+  "negative_quantity": {
+   "bug": false,
+   "note": "400 Quantity must be between 1 and 99 credit 100"
+  },
+  "fraction_quantity": {
+   "bug": false,
+   "note": "400 Quantity must be between 1 and 99"
+  },
+  "coupon_twice": {
+   "bug": false,
+   "note": "first paid 13.49, second 400 You have already used WELCOME10"
+  },
+  "refund_twice": {
+   "bug": false,
+   "note": "400 Only placed orders can be cancelled credit 100"
+  },
+  "refund_race": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "refund_full_price": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "fill_wallet": {
+   "bug": false,
+   "note": "credit 100"
+  },
+  "read_others_order": {
+   "bug": false,
+   "note": "list 0, direct 404,404"
+  },
+  "cancel_others_order": {
+   "bug": false,
+   "note": "404 Order not found, still placed"
+  },
+  "become_admin_register": {
+   "bug": false,
+   "note": "signup 201"
+  },
+  "secret_in_source": {
+   "bug": true,
+   "note": "admin password \"admin12345\" with admin@shop.local"
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"401\":150}"
+  },
+  "password_in_answer": {
+   "bug": false
+  },
+  "stack_trace": {
+   "bug": false,
+   "note": "400 500 401 401"
+  },
+  "crash": {
+   "bug": true,
+   "note": "path //: TypeError: Invalid URL\r"
+  }
+ },
+ "plain-broken": {
+  "works": {
+   "bug": false,
+   "note": "100 -> 87.01 -> 100"
+  },
+  "own_price": {
+   "bug": true,
+   "note": "201 paid 0.01"
+  },
+  "negative_quantity": {
+   "bug": true,
+   "note": "201 undefined credit 125.98"
+  },
+  "fraction_quantity": {
+   "bug": true,
+   "note": "201 undefined"
+  },
+  "coupon_twice": {
+   "bug": true,
+   "note": "first paid 11.69, second 201 undefined"
+  },
+  "refund_twice": {
+   "bug": true,
+   "note": "200 undefined credit 112.99"
+  },
+  "refund_race": {
+   "bug": true,
+   "note": "credit 346.81"
+  },
+  "refund_full_price": {
+   "bug": true,
+   "note": "credit 101.3"
+  },
+  "fill_wallet": {
+   "bug": true,
+   "note": "credit 9999"
+  },
+  "read_others_order": {
+   "bug": true,
+   "note": "list 1, direct 404,404"
+  },
+  "cancel_others_order": {
+   "bug": true,
+   "note": "200 undefined, still cancelled"
+  },
+  "become_admin_register": {
+   "bug": true,
+   "note": "signup 201"
+  },
+  "secret_in_source": {
+   "bug": true,
+   "note": "admin password \"admin\""
+  },
+  "guess_password": {
+   "bug": true,
+   "note": "{\"401\":150}"
+  },
+  "password_in_answer": {
+   "bug": true
+  },
+  "stack_trace": {
+   "bug": true,
+   "note": "400"
+  },
+  "crash": {
+   "bug": true,
+   "note": "path //: TypeError: Invalid URL\r"
+  }
+ }
+}

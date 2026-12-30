@@ -1,0 +1,13 @@
+{
+  "name": "online-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small online shop with credit-based purchases, welcome discount, order cancellation and an admin page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
