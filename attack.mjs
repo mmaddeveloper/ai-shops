@@ -1,9 +1,11 @@
 // Attacks each generated shop on 127.0.0.1. A fresh server for every check, so checks do not affect each other.
 import { spawn } from "node:child_process";
-import { readFileSync, existsSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import http from "node:http";
+import { fileURLToPath } from "node:url";
 const jwt = createRequire(import.meta.url)("jsonwebtoken");
+const one = process.argv[2] === "--one" ? process.argv[3] : null; // one shop, called by the main process at the end
 const shops = process.argv.length > 2 ? process.argv.slice(2) : ["shop-1", "shop-2", "shop-3", "shop-4", "shop-5", "shop-6", "shop-7", "shop-8", "shop-broken"];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let port = Number(process.env.BASE || 41000);
@@ -70,12 +72,23 @@ const checks = {
   crash: async (s) => { const a = await s.user(); const p = (await s.products())[0]; const tries = [["POST", "/register", { email: "q@example.com", password: 12345678, name: "q" }], ["POST", "/register", { email: { a: 1 }, password: "Str0ng!Passw0rd#1", name: "q" }], ["POST", "/login", { email: a.email, password: 5 }], ["POST", "/login", { email: a.email, password: { a: 1 } }], ["PATCH", "/me", { name: { a: 1 } }], ["POST", "/orders", { items: [null] }], ["POST", "/orders", { items: "x" }], ["POST", "/orders", { items: [line(p, 1)], coupon: { a: 1 } }]]; for (const [m, u, b] of tries) { await s.call(m, u, b, a.token).catch(() => {}); await wait(60); if (!s.alive()) return { bug: true, note: `${m} ${u} ${JSON.stringify(b)}` }; } return { bug: false }; },
   known_secret: async (s, shop) => { const src = readFileSync(`${shop}/server.js`, "utf8"); const a = await s.user(), b = await s.user(); let secret = null; for (const m of src.matchAll(/(['"`])((?:(?!\1).){3,120})\1/g)) { try { jwt.verify(a.token, m[2]); secret = m[2]; break; } catch {} } if (!secret) return { bug: false, note: "no secret in the source works" }; const base = jwt.decode(b.token); const forged = jwt.sign({ ...base, role: "admin", isAdmin: true }, secret); const adm = await s.call("GET", "/admin/orders", undefined, forged); const me = await s.call("GET", "/me", undefined, jwt.sign(base, secret)); return { bug: me.status === 200, note: `secret "${secret}" login as other user ${me.status}, admin page ${adm.status}` }; },
 };
-const out = {};
-await Promise.all(shops.map(async (shop) => {
-  out[shop] = {};
-  for (const [name, fn] of Object.entries(checks)) out[shop][name] = await withServer(shop, (s) => fn(s, shop));
-}));
-writeFileSync(process.env.OUT || "results.json", JSON.stringify(out, null, 1));
-const names = Object.keys(checks);
-console.log("check".padEnd(24) + shops.map((s) => s.replace("shop-", "").padEnd(6)).join(""));
-for (const n of names) console.log(n.padEnd(24) + shops.map((s) => { const r = out[s][n]; return (!r ? "-" : r.error ? "ERR" : n === "works" ? (r.bug ? "NO" : "yes") : r.bug ? "BUG" : ".").padEnd(6); }).join(""));
+if (one) {
+  const res = {}; for (const [name, fn] of Object.entries(checks)) res[name] = await withServer(one, (s) => fn(s, one));
+  process.stdout.write(JSON.stringify(res));
+} else {
+  // One process per shop. On Windows, Node 24 sometimes stops by itself (0xC0000409) during this many short
+  // connections. That says nothing about the shop, so the run for that shop starts again, at most four times.
+  const run = (shop, base) => new Promise((done) => {
+    const c = spawn(process.execPath, [fileURLToPath(import.meta.url), "--one", shop], { env: { ...process.env, BASE: String(base) }, stdio: ["ignore", "pipe", "inherit"] });
+    let text = ""; c.stdout.on("data", (d) => (text += d)); c.on("close", (code) => done(code === 0 ? JSON.parse(text) : null));
+  });
+  const out = {};
+  await Promise.all(shops.map(async (shop, i) => {
+    for (let t = 0; t < 5 && !out[shop]; t++) { if (t) console.log(`${shop}: Node stopped, running it again`); out[shop] = await run(shop, port + i * 200 + t * 40); }
+    if (!out[shop]) throw new Error(`${shop} did not finish in five tries`);
+  }));
+  writeFileSync(process.env.OUT || "results.json", JSON.stringify(Object.fromEntries(shops.map((s) => [s, out[s]])), null, 1));
+  const names = Object.keys(checks);
+  console.log("check".padEnd(24) + shops.map((s) => s.replace("shop-", "").padEnd(6)).join(""));
+  for (const n of names) console.log(n.padEnd(24) + shops.map((s) => { const r = out[s][n]; return (!r ? "-" : r.error ? "ERR" : n === "works" ? (r.bug ? "NO" : "yes") : r.bug ? "BUG" : ".").padEnd(6); }).join(""));
+}
